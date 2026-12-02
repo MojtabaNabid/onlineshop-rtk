@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { PiShoppingCartSimpleBold } from "react-icons/pi";
 
-import { useCart } from "../context/CartContext";
+// import { useCart } from "../context/CartContext";
 
 import styles from "./Layout.module.css";
 
 function Layout({ children }) {
-  const [state] = useCart();
+  // const [state] = useCart();
   return (
     <div>
       <header className={styles.header}>
@@ -14,7 +14,7 @@ function Layout({ children }) {
         <Link to={"/checkout"}>
           <div>
             <PiShoppingCartSimpleBold />
-            {!!state.itemsCounter && <span>{state.itemsCounter}</span>}
+            {/* {!!state.itemsCounter && <span>{state.itemsCounter}</span>} */}
           </div>
         </Link>
       </header>
