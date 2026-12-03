@@ -1,17 +1,27 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { SiOpenproject } from "react-icons/si";
 import { IoMdPricetag } from "react-icons/io";
 import { FaArrowLeft } from "react-icons/fa";
+import { useSelector, useDispatch } from "react-redux";
 
 import Loader from "../components/Loader";
-import { useProductDetail } from "../context/ProductsContext";
+// import { useProductDetail } from "../context/ProductsContext";
 
 import styles from "./DetailsPage.module.css";
+import { fetchProducts } from "../features/product/productSlice";
 
 function DetailsPage() {
   const { id } = useParams();
+  const dispatch = useDispatch()
 
-  const productDetail = useProductDetail(+id);
+  // dispatching in mounting fase
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, []);
+
+  // const productDetail = useProductDetail(+id);
+  const productDetail = useSelector(store => store.product.products.find(i => i.id === +id))
   console.log(productDetail);
 
   if (!productDetail) return <Loader />;
